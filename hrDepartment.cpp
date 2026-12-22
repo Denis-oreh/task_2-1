@@ -5,6 +5,11 @@
 #include <string>
 #include <vector>
 
+/**
+ * @brief Проверить наличие человека с данным ID
+ * @param id - ID человека
+ * @return true, если человек с таким ID уже есть
+ */
 bool HRDepartment::containsId(const int id) const
 {
     const bool inEmployees = std::any_of(employees.begin(), employees.end(),
@@ -15,23 +20,39 @@ bool HRDepartment::containsId(const int id) const
         [id](const Person& p) { return p.getId() == id; });
 }
 
+/**
+ * @brief Добавить человека
+ * @param person - ссылка на человека
+ */
 void HRDepartment::addPerson(const Person& person)
 {
     if (containsId(person.getId())) return;
     people.push_back(person);
 }
 
+/**
+ * @brief Добавить человека (перегрузка для сотрудника)
+ * @param employee - ссылка на сотрудника
+ */
 void HRDepartment::addPerson(const Employee& employee)
 {
     addEmployee(employee);
 }
 
+/**
+ * @brief Добавить сотрудника
+ * @param employee - ссылка на сотрудника
+ */
 void HRDepartment::addEmployee(const Employee& employee)
 {
     if (containsId(employee.getId())) return;
     employees.push_back(employee);
 }
 
+/**
+ * @brief Добавить департамент
+ * @param department - ссылка на департамент
+ */
 void HRDepartment::addDepartment(const Department& department)
 {
     const auto it = std::find_if(departments.begin(), departments.end(),
@@ -40,6 +61,10 @@ void HRDepartment::addDepartment(const Department& department)
     departments.push_back(department);
 }
 
+/**
+ * @brief Добавить должность
+ * @param position - ссылка на должность
+ */
 void HRDepartment::addPosition(const Position& position)
 {
     const auto it = std::find_if(positions.begin(), positions.end(),
@@ -48,11 +73,34 @@ void HRDepartment::addPosition(const Position& position)
     positions.push_back(position);
 }
 
+/**
+ * @brief Получить список людей
+ * @return константную ссылку на вектор людей
+ */
 const std::vector<Person>& HRDepartment::getPeople() const noexcept { return people; }
+
+/**
+ * @brief Получить список сотрудников
+ * @return константную ссылку на вектор сотрудников
+ */
 const std::vector<Employee>& HRDepartment::getEmployees() const noexcept { return employees; }
+
+/**
+ * @brief Получить список департаментов
+ * @return константную ссылку на вектор департаментов
+ */
 const std::vector<Department>& HRDepartment::getDepartments() const noexcept { return departments; }
+
+/**
+ * @brief Получить список должностей
+ * @return константную ссылку на вектор должностей
+ */
 const std::vector<Position>& HRDepartment::getPositions() const noexcept { return positions; }
 
+/**
+ * @brief Получить информацию обо всех людях и сотрудниках
+ * @return вектор строк с информацией
+ */
 std::vector<std::string> HRDepartment::getAllInfo() const
 {
     std::vector<std::string> result;
@@ -62,6 +110,11 @@ std::vector<std::string> HRDepartment::getAllInfo() const
     return result;
 }
 
+/**
+ * @brief Найти сотрудников по должности
+ * @param positionTitle - название должности
+ * @return вектор строк с информацией о найденных сотрудниках
+ */
 std::vector<std::string> HRDepartment::getByPosition(const std::string& positionTitle) const {
     std::vector<std::string> result;
     for (const Employee& emp : employees)
@@ -74,6 +127,11 @@ std::vector<std::string> HRDepartment::getByPosition(const std::string& position
     return result;
 }
 
+/**
+ * @brief Найти сотрудников по ставке
+ * @param rate - значение ставки
+ * @return вектор строк с информацией о найденных сотрудниках
+ */
 std::vector<std::string> HRDepartment::getByRate(const double rate) const
 {
     std::vector<std::string> result;
@@ -84,6 +142,10 @@ std::vector<std::string> HRDepartment::getByRate(const double rate) const
     return result;
 }
 
+/**
+ * @brief Получить сотрудников с детьми
+ * @return вектор строк с информацией
+ */
 std::vector<std::string> HRDepartment::getWithChildren() const
 {
     std::vector<std::string> result;
@@ -94,6 +156,10 @@ std::vector<std::string> HRDepartment::getWithChildren() const
     return result;
 }
 
+/**
+ * @brief Получить сотрудников-пенсионеров
+ * @return вектор строк с информацией
+ */
 std::vector<std::string> HRDepartment::getPensioners() const
 {
     std::vector<std::string> result;
@@ -104,6 +170,10 @@ std::vector<std::string> HRDepartment::getPensioners() const
     return result;
 }
 
+/**
+ * @brief Получить сотрудников с инвалидностью
+ * @return вектор строк с информацией
+ */
 std::vector<std::string> HRDepartment::getDisabled() const
 {
     std::vector<std::string> result;
@@ -114,6 +184,10 @@ std::vector<std::string> HRDepartment::getDisabled() const
     return result;
 }
 
+/**
+ * @brief Получить сотрудников в отпуске
+ * @return вектор строк с информацией
+ */
 std::vector<std::string> HRDepartment::getOnVacation() const
 {
     std::vector<std::string> result;
@@ -124,6 +198,10 @@ std::vector<std::string> HRDepartment::getOnVacation() const
     return result;
 }
 
+/**
+ * @brief Получить сотрудников в декретном отпуске
+ * @return вектор строк с информацией
+ */
 std::vector<std::string> HRDepartment::getOnMaternityLeave() const
 {
     std::vector<std::string> result;
@@ -134,6 +212,10 @@ std::vector<std::string> HRDepartment::getOnMaternityLeave() const
     return result;
 }
 
+/**
+ * @brief Получить сводку по должностям (количество сотрудников на каждой)
+ * @return вектор строк вида "Должность: количество"
+ */
 std::vector<std::string> HRDepartment::getPositionInfo() const
 {
     std::map<std::string, int> counter;
@@ -150,6 +232,10 @@ std::vector<std::string> HRDepartment::getPositionInfo() const
     return result;
 }
 
+/**
+ * @brief Получить информацию о предыдущих местах работы всех сотрудников
+ * @return вектор строк с информацией
+ */
 std::vector<std::string> HRDepartment::getPreviousWorkplacesInfo() const
 {
     std::vector<std::string> result;
@@ -164,6 +250,11 @@ std::vector<std::string> HRDepartment::getPreviousWorkplacesInfo() const
     return result;
 }
 
+/**
+ * @brief Найти человека или сотрудника по ФИО
+ * @param fullName - ФИО для поиска
+ * @return вектор строк с информацией (или сообщение "Сотрудник не найден")
+ */
 std::vector<std::string> HRDepartment::getByFullName(const std::string& fullName) const
 {
     std::vector<std::string> result;
@@ -188,6 +279,11 @@ std::vector<std::string> HRDepartment::getByFullName(const std::string& fullName
     return result;
 }
 
+/**
+ * @brief Получить детей сотрудника по его ID
+ * @param parentId - ID родителя
+ * @return вектор строк с информацией о детях
+ */
 std::vector<std::string> HRDepartment::getChildrenOf(const int parentId) const
 {
     std::vector<std::string> result;
